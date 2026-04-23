@@ -10,16 +10,21 @@
 // Infrastructure
 import { LocalStorageAdapter } from '../infrastructure/persistence/LocalStorageAdapter.js';
 import { TaskRepositoryImpl } from '../infrastructure/persistence/TaskRepositoryImpl.js';
+import { CounterRepositoryImpl } from '../infrastructure/persistence/CounterRepositoryImpl.js';
 
 // Application
 import { CreateTask } from '../application/use-cases/CreateTask.js';
 import { GetAllTasks } from '../application/use-cases/GetAllTasks.js';
 import { UpdateTaskStatus } from '../application/use-cases/UpdateTaskStatus.js';
 import { DeleteTask } from '../application/use-cases/DeleteTask.js';
+import { GetCounter } from '../application/use-cases/GetCounter.js';
+import { ExecuteCounterOperation } from '../application/use-cases/ExecuteCounterOperation.js';
 
 // Interfaces
 import { TaskController } from './controllers/TaskController.js';
 import { TaskRenderer } from './renderers/TaskRenderer.js';
+import { CounterController } from './controllers/CounterController.js';
+import { CounterRenderer } from './renderers/CounterRenderer.js';
 
 /**
  * Bootstrap the application
@@ -46,8 +51,24 @@ async function bootstrap() {
       taskRenderer,
     });
 
+    // Counter — infrastructure
+    const counterRepository = new CounterRepositoryImpl();
+
+    // Counter — application
+    const getCounterUseCase = new GetCounter(counterRepository);
+    const executeCounterOperationUseCase = new ExecuteCounterOperation(counterRepository);
+
+    // Counter — interfaces
+    const counterRenderer = new CounterRenderer();
+    const counterController = new CounterController({
+      getCounterUseCase,
+      executeCounterOperationUseCase,
+      counterRenderer,
+    });
+
     // Initialize the application
     await taskController.initialize();
+    await counterController.initialize();
 
     // Log success (only in development)
     if (isDevelopment()) {
