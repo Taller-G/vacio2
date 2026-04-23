@@ -20,6 +20,7 @@ import { DeleteTask } from '../application/use-cases/DeleteTask.js';
 // Interfaces
 import { TaskController } from './controllers/TaskController.js';
 import { TaskRenderer } from './renderers/TaskRenderer.js';
+import { CounterController } from './controllers/CounterController.js';
 
 /**
  * Bootstrap the application
@@ -48,6 +49,10 @@ async function bootstrap() {
 
     // Initialize the application
     await taskController.initialize();
+
+    // Counter widget (no use-case needed — pure UI state)
+    const counterController = new CounterController();
+    counterController.initialize();
 
     // Log success (only in development)
     if (isDevelopment()) {
