@@ -349,6 +349,49 @@
   }
 }
 
+/* Counter */
+.counter-display {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: var(--spacing-xl) 0;
+}
+
+.counter-display__value {
+  font-size: var(--font-size-4xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary);
+  font-variant-numeric: tabular-nums;
+  min-width: 6ch;
+  text-align: center;
+}
+
+.counter-controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.counter-controls__input {
+  max-width: 160px;
+}
+
+.counter-controls__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+}
+
+@media (max-width: 767px) {
+  .counter-controls__buttons {
+    flex-direction: column;
+  }
+
+  .counter-controls__input {
+    max-width: 100%;
+  }
+}
+
 /* Utility Classes */
 .hidden {
   display: none !important;

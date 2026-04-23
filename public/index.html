@@ -22,6 +22,48 @@
 
     <!-- Main Content -->
     <main class="main">
+      <!-- Counter -->
+      <section class="card counter-section">
+        <h2 class="section-title">Contador</h2>
+
+        <div class="counter-display">
+          <span id="counterValue" class="counter-display__value">0</span>
+        </div>
+
+        <div class="counter-controls">
+          <div class="form-group">
+            <label for="counterOperand" class="form-label">Operando</label>
+            <input
+              type="number"
+              id="counterOperand"
+              class="form-input counter-controls__input"
+              value="1"
+              step="any"
+              aria-label="Operando"
+            >
+          </div>
+
+          <div class="counter-controls__buttons">
+            <button id="counter-add" class="btn btn--primary" type="button">
+              <span class="btn__icon">+</span>
+              Sumar
+            </button>
+            <button id="counter-subtract" class="btn btn--secondary" type="button">
+              <span class="btn__icon">−</span>
+              Restar
+            </button>
+            <button id="counter-multiply" class="btn btn--secondary" type="button">
+              <span class="btn__icon">×</span>
+              Multiplicar
+            </button>
+            <button id="counter-divide" class="btn btn--secondary" type="button">
+              <span class="btn__icon">÷</span>
+              Dividir
+            </button>
+          </div>
+        </div>
+      </section>
+
       <!-- Task Creation Form -->
       <section class="card task-form-section">
         <h2 class="section-title">Create New Task</h2>
