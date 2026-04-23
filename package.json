@@ -1,0 +1,29 @@
+{
+  "name": "testeo-nuevo",
+  "version": "1.0.0",
+  "description": "A production-ready HTML/CSS project with Clean Architecture",
+  "type": "module",
+  "scripts": {
+    "lint": "eslint src/**/*.js",
+    "lint:fix": "eslint src/**/*.js --fix",
+    "format": "prettier --write \"**/*.{js,json,html,css,md}\"",
+    "format:check": "prettier --check \"**/*.{js,json,html,css,md}\"",
+    "serve": "npx serve public -p 8000",
+    "start": "npm run serve"
+  },
+  "keywords": [
+    "clean-architecture",
+    "html",
+    "css",
+    "vanilla-js",
+    "frontend"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "eslint": "^8.56.0",
+    "eslint-config-prettier": "^9.1.0",
+    "prettier": "^3.2.4",
+    "serve": "^14.2.1"
+  }
+}
